@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link href="images/ceebc5ddc_logo.png" rel="icon" type="image/svg+xml">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <link href="/manifest.json" rel="manifest">
+  <title>KineticKind</title>
+  <script crossorigin="" src="js/index-BAvYhLeZ.js" type="module"></script>
+  <link crossorigin="" href="css/index-C5sg_YoA.css" rel="stylesheet">
+  <script type="module">
+   if (window.self === window.top) {
+  let lastPath = "";
+  function getPageNameFromPath(path) {
+    const segments = path.split("/").filter(Boolean);
+    return segments[0] || null;
+  }
+  function trackPageView() {
+    const path = window.location.pathname;
+    if (path === lastPath) return;
+    lastPath = path;
+    const pageName = getPageNameFromPath(path) || "home";
+    const appId = "69e8e092f43de5bf6c51072f";
+    if (!appId) return;
+    fetch(`/app-logs/${appId}/log-user-in-app/${pageName}`, {
+      method: "POST",
+    }).catch(() => {});
+  }
+  const originalPushState = history.pushState.bind(history);
+  history.pushState = function (...args) {
+    originalPushState(...args);
+    trackPageView();
+  };
+  const originalReplaceState = history.replaceState.bind(history);
+  history.replaceState = function (...args) {
+    originalReplaceState(...args);
+    trackPageView();
+  };
+  window.addEventListener("popstate", trackPageView);
+  trackPageView();
+}
+  </script>
+  <meta content="An intuitive resource allocation platform that seamlessly connects generous donors with local organizations and volunteers to ensure aid reaches those in need efficiently." name="description">
+  <meta content="KineticKind" property="og:title">
+  <meta content="An intuitive resource allocation platform that seamlessly connects generous donors with local organizations and volunteers to ensure aid reaches those in need efficiently." property="og:description">
+  <meta content="images/ceebc5ddc_logo_1.png" property="og:image">
+  <meta content="https://smartalloc-share-care.base44.app" property="og:url">
+  <meta content="website" property="og:type">
+  <meta content="KineticKind" property="og:site_name">
+  <meta content="KineticKind" name="twitter:title">
+  <meta content="An intuitive resource allocation platform that seamlessly connects generous donors with local organizations and volunteers to ensure aid reaches those in need efficiently." name="twitter:description">
+  <meta content="https://media.base44.com/images/public/69e8e092f43de5bf6c51072f/ceebc5ddc_logo.png/v1/fill/w_1200,h_630/ceebc5ddc_logo.png" name="twitter:image">
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="https://smartalloc-share-care.base44.app" name="twitter:url">
+  <meta content="yes" name="mobile-web-app-capable">
+  <meta content="black" name="apple-mobile-web-app-status-bar-style">
+  <meta content="KineticKind" name="apple-mobile-web-app-title">
+  <link href="https://smartalloc-share-care.base44.app" rel="canonical">
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
